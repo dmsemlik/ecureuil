@@ -1,1 +1,94 @@
+name: Günün Makalesini Güncelle
 
+on:
+  schedule:
+    # Her sabah Türkiye saati ile 07:00 (UTC 04:00)
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-daily-article:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: RSS kaynaklarından günün makalelerini çek
+        run: |
+          node - << 'EOF'
+          const fs = require("fs");
+          const UA = "Mozilla/5.0 (compatible; EcureuilBot/1.0; +https://ecureuil.com.tr)";
+          const FEEDS = [
+            { source: "The New York Times", tag: "Dünya Gündemi", url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml" },
+            { source: "NYT Economy", tag: "Ekonomi", url: "https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml" },
+            { source: "EFF", tag: "Dijital Mahremiyet", url: "https://www.eff.org/rss/updates.xml" },
+            { source: "Reason", tag: "Liberal Düşünce", url: "https://reason.com/feed/" },
+            { source: "Aeon", tag: "Felsefe & Kültür", url: "https://aeon.co/feed.rss" },
+            { source: "BBC World", tag: "Küresel Gündem", url: "https://feeds.bbci.co.uk/news/world/rss.xml" }
+          ];
+
+          function stripHtml(s) {
+            return (s || "")
+              .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+              .replace(/<[^>]+>/g, " ")
+              .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+              .replace(/&#8217;/g, "’").replace(/&#8220;/g, "“").replace(/&#8221;/g, "”")
+              .replace(/&#8211;/g, "–").replace(/&#8212;/g, "—")
+              .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ")
+              .replace(/\s+/g, " ").trim();
+          }
+
+          function parseFirstItem(xml) {
+            const m = xml.match(/<item[\s>][\s\S]*?<\/item>/i) || xml.match(/<entry[\s>][\s\S]*?<\/entry>/i);
+            if (!m) return null;
+            const b = m[0];
+            const titleM = b.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+            const linkM = b.match(/<link[^>]*href="([^"]+)"/i) || b.match(/<link[^>]*>([\s\S]*?)<\/link>/i);
+            const descM = b.match(/<description[^>]*>([\s\S]*?)<\/description>/i) || b.match(/<summary[^>]*>([\s\S]*?)<\/summary>/i);
+            const dateM = b.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i) || b.match(/<updated[^>]*>([\s\S]*?)<\/updated>/i);
+            const title = stripHtml(titleM ? titleM[1] : "");
+            const link = stripHtml(linkM ? linkM[1] : "");
+            let summary = stripHtml(descM ? descM[1] : "");
+            if (summary.length > 210) summary = summary.slice(0, 207).replace(/\s+\S*$/, "") + "…";
+            const pubDate = stripHtml(dateM ? dateM[1] : "");
+            if (!title || !link || !/^https?:\/\//.test(link)) return null;
+            return { title, link, summary, pubDate };
+          }
+
+          (async () => {
+            const articles = [];
+            for (const f of FEEDS) {
+              try {
+                const res = await fetch(f.url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(12000) });
+                if (!res.ok) continue;
+                const item = parseFirstItem(await res.text());
+                if (item) articles.push({ source: f.source, tag: f.tag, ...item });
+              } catch (e) {}
+            }
+            if (!articles.length) {
+              console.log("Hiç makale çekilemedi, mevcut dosya korunuyor.");
+              process.exit(0);
+            }
+            fs.mkdirSync("public", { recursive: true });
+            fs.writeFileSync("public/daily-article.json", JSON.stringify({
+              updatedAt: new Date().toISOString(),
+              articles
+            }, null, 2), "utf8");
+            console.log("Güncellendi:", articles.length, "makale.");
+          })();
+          EOF
+
+      - name: Değişiklik varsa kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/daily-article.json
+          git diff --staged --quiet || (git commit -m "chore: günün makalesi güncellendi" && git push)
