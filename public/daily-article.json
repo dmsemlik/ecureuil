@@ -1,0 +1,53 @@
+{
+  "updatedAt": "2026-12-24T20:10:00.249Z",
+  "articles": [
+    {
+      "source": "The New York Times",
+      "tag": "Dünya Gündemi",
+      "title": "The Chilean Mining Town Swallowed Up by Its Own Success",
+      "link": "https://www.nytimes.com/2026/12/24/world/americas/chile-mining-chuquicamata.html",
+      "summary": "Chuquicamata was once a thriving town in the Atacama Desert. Now, half of it lies buried beneath a mountain of rocks extracted from a giant copper mine next door.",
+      "pubDate": "Thu, 24 Dec 2026 10:00:12 +0000"
+    },
+    {
+      "source": "NYT Economy",
+      "tag": "Ekonomi",
+      "title": "U.S. and China Extend Trade Truce to July",
+      "link": "https://www.nytimes.com/2026/12/23/business/economy/us-china-trade-truce-extended.html",
+      "summary": "Both countries agreed to add six months, easing fears of potential Chinese retaliation against new U.S. curbs on chips.",
+      "pubDate": "Thu, 24 Dec 2026 19:32:54 +0000"
+    },
+    {
+      "source": "EFF",
+      "tag": "Dijital Mahremiyet",
+      "title": "Meeting the Moment: Standing Up to Online Intimidation",
+      "link": "https://www.eff.org/deeplinks/2026/12/meeting-moment-standing-online-intimidation",
+      "summary": "<div class=\"field field--name-body field--type-text-with-summary field--label-hidden\"><div class=\"field__items\"><div class=\"field__item even\"><p><span data-contrast=\"none\">Intellectual property is supposed…",
+      "pubDate": "Thu, 24 Dec 2026 17:16:02 +0000"
+    },
+    {
+      "source": "Reason",
+      "tag": "Liberal Düşünce",
+      "title": "The Environmental Benefits of Electrification -- Brazil Edition",
+      "link": "https://reason.com/volokh/2026/12/24/the-environmental-benefits-of-electrification-brazil-edition/",
+      "summary": "A new study showing how rural electrification can facilitate greater conservation.",
+      "pubDate": "Thu, 24 Dec 2026 17:01:08 +0000"
+    },
+    {
+      "source": "Aeon",
+      "tag": "Felsefe & Kültür",
+      "title": "Gatorville",
+      "link": "https://aeon.co/videos/on-an-alligator-sanctuary-two-siblings-feel-the-pangs-of-growing-up",
+      "summary": "As Lily enters her teens, she and her little brother Bodhi ponder their shifting bond and life beyond Colorado’s high desert - by Aeon Video Watch on Aeon",
+      "pubDate": "Thu, 24 Dec 2026 11:01:00 GMT"
+    },
+    {
+      "source": "BBC World",
+      "tag": "Küresel Gündem",
+      "title": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
+      "link": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
+      "summary": "The Ukrainian leader said the situation was \"calm in most sectors\" while his Russian counterpart said \"minor violations\" were of \"no significant consequence\".",
+      "pubDate": "Thu, 24 Dec 2026 17:14:35 GMT"
+    }
+  ]
+}
