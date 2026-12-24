@@ -1,0 +1,50 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+/
+  X-Frame-Options: DENY
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/index.html
+  X-Frame-Options: DENY
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/edu
+  X-Frame-Options: SAMEORIGIN
+  Cache-Control: public, max-age=86400
+
+/edu.html
+  X-Frame-Options: SAMEORIGIN
+  Cache-Control: public, max-age=86400
+
+/oyun
+  X-Frame-Options: SAMEORIGIN
+  Cache-Control: public, max-age=86400
+
+/oyun.html
+  X-Frame-Options: SAMEORIGIN
+  Cache-Control: public, max-age=86400
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.json
+  Cache-Control: public, max-age=86400
+
+/rss.xml
+  Cache-Control: public, max-age=3600
+
+/icon-192.png
+  Cache-Control: public, max-age=31536000, immutable
+
+/icon-512.png
+  Cache-Control: public, max-age=31536000, immutable
+
+/og-card.png
+  Cache-Control: public, max-age=31536000, immutable
