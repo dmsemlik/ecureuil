@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gölge Dövüşçüsü: Neon Turnuva</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    html, body { width: 100%; height: 100%; background: #0c0814; color: #f8fafc; font-family: 'Courier New', monospace; overflow: hidden; }
+    .wrap { display: flex; flex-direction: column; height: 100%; }
+    .hud { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 6px 12px; background: #1a1026; border-bottom: 3px solid #ec4899; font-size: 13px; font-weight: 700; }
+    .g { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .pill { background: #0d0814; border: 2px solid #831843; padding: 3px 8px; color: #fbcfe8; }
+    .hbtn { background: #2d1642; color: #fff; border: 2px solid #ec4899; padding: 4px 10px; font-family: inherit; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; background: #07050c; overflow: hidden; }
+    canvas { width: 100%; height: 100%; max-width: 900px; max-height: 500px; image-rendering: pixelated; border: 2px solid #831843; }
+    .ov { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(12,6,20,0.88); text-align: center; padding: 20px; z-index: 10; }
+    .ov.hidden { display: none; }
+    .ov h1 { font-size: clamp(22px, 4vw, 34px); color: #f472b6; text-shadow: 3px 3px 0 #000; margin-bottom: 10px; }
+    .ov p { max-width: 520px; color: #cbd5e1; font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
+    .bmain { background: #ec4899; color: #fff; border: 3px solid #fbcfe8; padding: 12px 28px; font-family: inherit; font-size: 16px; font-weight: 900; cursor: pointer; }
+    .touch { display: none; justify-content: space-between; align-items: center; padding: 8px 12px; background: #140b20; border-top: 2px solid #831843; }
+    @media (max-width: 900px), (pointer: coarse) { .touch { display: flex; } }
+    .tbtn { min-width: 48px; height: 46px; padding: 0 10px; background: #261438; color: #fff; border: 2px solid #9d174d; border-radius: 8px; font-size: 13px; font-weight: 900; touch-action: none; }
+    .tbtn:active { background: #ec4899; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hud">
+      <div class="g">
+        <span class="pill" id="h-rd">TUR 1/4</span>
+        <span class="pill" id="h-sc">SKOR: 0</span>
+        <span class="pill" id="h-cb" style="color:#facc15;">KOMBO: 0x</span>
+      </div>
+      <div class="g">
+        <button class="hbtn" id="b-mus" type="button">🔊 MÜZİK</button>
+        <button class="hbtn" id="b-rst" type="button">↻ YENİDEN</button>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="c" width="640" height="360"></canvas>
+      <div class="ov" id="ov">
+        <h1 id="ot">GÖLGE DÖVÜŞÇÜSÜ</h1>
+        <p id="od">Neon çatı dojosunda 4 rauntluk retro dövüş turnuvası! Yumruk, Tekme ve Mavi Enerji Dalgası ile rakipleri nakavt et.<br><br>←/→: Hareket • ↑: Zıpla • Z: Yumruk • X: Tekme • C/Space: Enerji Dalgası</p>
+        <button class="bmain" id="bs" type="button">TURNUVAYA BAŞLA</button>
+      </div>
+    </div>
+    <div class="touch">
+      <div style="display:flex;gap:6px;">
+        <button class="tbtn" data-k="l" type="button">◀</button>
+        <button class="tbtn" data-k="r" type="button">▶</button>
+        <button class="tbtn" data-k="j" type="button">▲</button>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="tbtn" style="background:#2563eb;" data-k="p" type="button">YUMRUK</button>
+        <button class="tbtn" style="background:#ea580c;" data-k="k" type="button">TEKME</button>
+        <button class="tbtn" style="background:#06b6d4;color:#082f49;" data-k="s" type="button">DALGA</button>
+      </div>
+    </div>
+  </div>
+  <script>
+  (() => {
+    const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height, GY = H - 56;
+    const bgm = new Audio("../assets/audio/turbo-race.mp3"); bgm.loop = true; bgm.volume = 0.35;
+    let musicOn = true, ac = null;
+    function sfx(f, d, t = "square", v = 0.14) {
+      if (!musicOn) return;
+      try {
+        if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = t; o.frequency.setValueAtTime(f, ac.currentTime);
+        o.frequency.exponentialRampToValueAtTime(60, ac.currentTime + d);
+        g.gain.setValueAtTime(v, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + d);
+        o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + d);
+      } catch (_) {}
+    }
+    document.getElementById("b-mus").onclick = () => {
+      musicOn = !musicOn; document.getElementById("b-mus").textContent = musicOn ? "🔊 MÜZİK" : "🔇 SESSİZ";
+      if (musicOn) bgm.play().catch(() => {}); else bgm.pause();
+    };
+
+    const RIVALS = [
+      { name: "ATEŞ USTASI", col: "#dc2626", hp: 100, spd: 2.3, ai: 0.9 },
+      { name: "YILDIRIM NİNJA", col: "#eab308", hp: 120, spd: 2.8, ai: 0.75 },
+      { name: "DEMİR SAMURAY", col: "#8b5cf6", hp: 145, spd: 2.5, ai: 0.65 },
+      { name: "GÖLGE ŞAMPİYONU", col: "#ec4899", hp: 180, spd: 3.1, ai: 0.52 }
+    ];
+
+    let rd = 0, running = false, score = 0, combo = 0, nextAct = "start";
+    let p1, p2, waves = [];
+    const keys = {};
+
+    function loadRound(i, keep = false) {
+      rd = i; const R = RIVALS[i]; waves = []; combo = 0;
+      if (!keep) score = 0;
+      p1 = { x: 140, y: GY - 76, vy: 0, w: 38, h: 76, hp: 100, maxHp: 100, mp: 100, atk: 0, atkType: "", cd: 0, dir: 1, col: "#38bdf8" };
+      p2 = { x: 460, y: GY - 76, vy: 0, w: 38, h: 76, hp: R.hp, maxHp: R.hp, atk: 0, atkType: "", cd: 0.8, dir: -1, col: R.col, name: R.name, spd: R.spd, ai: R.ai };
+      updHud();
+    }
+
+    function updHud() {
+      document.getElementById("h-rd").textContent = `TUR ${rd + 1}/4 · ${RIVALS[rd].name}`;
+      document.getElementById("h-sc").textContent = `SKOR: ${score}`;
+      document.getElementById("h-cb").textContent = `KOMBO: ${combo}x`;
+    }
+
+    function doAtk(type) {
+      if (!running || p1.cd > 0) return;
+      if (type === "wave") {
+        if (p1.mp < 35) return;
+        p1.mp -= 35; p1.cd = 0.45; p1.atk = 0.25; p1.atkType = "wave";
+        waves.push({ x: p1.x + (p1.dir > 0 ? 40 : -16), y: p1.y + 24, vx: p1.dir * 7.5, friendly: true, col: "#38bdf8" });
+        sfx(520, 0.16, "sawtooth", 0.15);
+        return;
+      }
+      p1.atkType = type; p1.atk = 0.22; p1.cd = type === "punch" ? 0.28 : 0.42;
+      const reach = type === "punch" ? 56 : 70;
+      if (Math.abs((p1.x + p1.dir * 24) - p2.x) < reach && Math.abs(p1.y - p2.y) < 60) {
+        const dmg = type === "punch" ? 12 : 18;
+        p2.hp -= dmg; p2.x = Math.max(20, Math.min(W - 60, p2.x + p1.dir * 18));
+        combo++; score += dmg * (10 + combo * 2); sfx(180, 0.12, "square", 0.16); updHud();
+      } else { combo = 0; updHud(); }
+    }
+
+    function showOv(t, d, b, act) {
+      running = false; nextAct = act;
+      document.getElementById("ot").textContent = t; document.getElementById("od").innerHTML = d;
+      document.getElementById("bs").textContent = b; document.getElementById("ov").classList.remove("hidden");
+    }
+    document.getElementById("bs").onclick = () => {
+      document.getElementById("ov").classList.add("hidden");
+      if (musicOn) bgm.play().catch(() => {});
+      if (nextAct === "next") loadRound(rd + 1, true); else loadRound(0, false);
+      running = true;
+    };
+    document.getElementById("b-rst").onclick = () => { document.getElementById("ov").classList.add("hidden"); loadRound(0, false); running = true; };
+
+    window.addEventListener("keydown", e => {
+      keys[e.code] = true;
+      if ((e.code === "ArrowUp" || e.code === "KeyW") && p1.y >= GY - p1.h && running) p1.vy = -11;
+      if (e.code === "KeyZ") doAtk("punch");
+      if (e.code === "KeyX") doAtk("kick");
+      if (e.code === "KeyC" || e.code === "Space") { e.preventDefault(); doAtk("wave"); }
+    });
+    window.addEventListener("keyup", e => { keys[e.code] = false; });
+
+    document.querySelectorAll(".tbtn[data-k]").forEach(b => {
+      const k = b.dataset.k;
+      b.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        if (k === "l") keys["ArrowLeft"] = true;
+        if (k === "r") keys["ArrowRight"] = true;
+        if (k === "j" && p1.y >= GY - p1.h && running) p1.vy = -11;
+        if (k === "p") doAtk("punch");
+        if (k === "k") doAtk("kick");
+        if (k === "s") doAtk("wave");
+      });
+      b.addEventListener("pointerup", () => { if (k === "l") keys["ArrowLeft"] = false; if (k === "r") keys["ArrowRight"] = false; });
+      b.addEventListener("pointerleave", () => { if (k === "l") keys["ArrowLeft"] = false; if (k === "r") keys["ArrowRight"] = false; });
+    });
+
+    function update(dt) {
+      if (!running) return;
+      p1.cd = Math.max(0, p1.cd - dt); p1.atk = Math.max(0, p1.atk - dt); p1.mp = Math.min(100, p1.mp + dt * 14);
+      p2.cd = Math.max(0, p2.cd - dt); p2.atk = Math.max(0, p2.atk - dt);
+
+      if (keys["ArrowLeft"] || keys["KeyA"]) p1.x = Math.max(20, p1.x - 4.2);
+      if (keys["ArrowRight"] || keys["KeyD"]) p1.x = Math.min(W - 60, p1.x + 4.2);
+      p1.dir = p2.x >= p1.x ? 1 : -1;
+      p2.dir = -p1.dir;
+
+      p1.vy += 0.6; p1.y = Math.min(GY - p1.h, p1.y + p1.vy);
+      if (p1.y >= GY - p1.h) p1.vy = 0;
+
+      // Rival AI
+      const dist = Math.abs(p2.x - p1.x);
+      if (dist > 64) p2.x += p2.dir * p2.spd;
+      if (p2.cd <= 0) {
+        p2.cd = p2.ai + Math.random() * 0.4;
+        if (dist < 72) {
+          p2.atk = 0.22; p1.hp -= 10 + rd * 2; combo = 0; sfx(120, 0.14, "sawtooth", 0.16); updHud();
+        } else if (Math.random() < 0.45) {
+          waves.push({ x: p2.x, y: p2.y + 24, vx: p2.dir * 6.2, friendly: false, col: "#f97316" });
+        }
+      }
+
+      for (let i = waves.length - 1; i >= 0; i--) {
+        const w = waves[i]; w.x += w.vx;
+        if (w.x < -30 || w.x > W + 30) { waves.splice(i, 1); continue; }
+        if (w.friendly && Math.abs(w.x - (p2.x + 19)) < 26 && Math.abs(w.y - (p2.y + 36)) < 40) {
+          p2.hp -= 24; waves.splice(i, 1); combo++; score += 300; sfx(240, 0.15, "square", 0.16); updHud();
+        } else if (!w.friendly && Math.abs(w.x - (p1.x + 19)) < 26 && Math.abs(w.y - (p1.y + 36)) < 40) {
+          p1.hp -= 15; waves.splice(i, 1); combo = 0; sfx(100, 0.15, "sawtooth", 0.16); updHud();
+        }
+      }
+
+      if (p1.hp <= 0) showOv("NAKAVT OLDUN!", `Skorun: <b>${score}</b>`, "TEKRAR DÖVÜŞ", "start");
+      else if (p2.hp <= 0) {
+        score += 600;
+        if (rd < RIVALS.length - 1) showOv("K.O.! KAZANDIN!", `Sıradaki rakip: <b>${RIVALS[rd + 1].name}</b>`, "SONRAKİ MAÇ", "next");
+        else {
+          try { localStorage.setItem("ec_hs_dovus", Math.max(score, Number(localStorage.getItem("ec_hs_dovus") || 0))); } catch (_) {}
+          showOv("TURNUVA ŞAMPİYONU!", `Tüm rakipleri nakavt ettin! Final Skorun: <b>${score}</b>`, "YENİ TURNUVA", "start");
+        }
+      }
+    }
+
+    function drawFighter(f, isP1) {
+      ctx.fillStyle = f.col; ctx.fillRect(f.x, f.y + 18, f.w, f.h - 18);
+      ctx.fillStyle = "#fde68a"; ctx.fillRect(f.x + 8, f.y, 22, 18);
+      ctx.fillStyle = "#111"; ctx.fillRect(f.x + 4, f.y + 44, f.w - 8, 6); // Belt
+      if (f.atk > 0) {
+        ctx.fillStyle = isP1 ? "#38bdf8" : "#fb923c";
+        ctx.fillRect(f.dir > 0 ? f.x + f.w : f.x - 28, f.y + 24, 28, 14);
+      }
+    }
+
+    function render() {
+      // Dusk neon rooftop sky
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, "#1e1b4b"); g.addColorStop(0.65, "#4c1d95"); g.addColorStop(1, "#831843");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // City skyline
+      ctx.fillStyle = "#0f172a";
+      for (let x = 10; x < W; x += 58) ctx.fillRect(x, GY - 90 - (x % 60), 42, 90 + (x % 60));
+      // Dojo floor
+      ctx.fillStyle = "#292524"; ctx.fillRect(0, GY, W, H - GY);
+      ctx.fillStyle = "#ec4899"; ctx.fillRect(0, GY, W, 4);
+
+      // HP bars
+      ctx.fillStyle = "#000"; ctx.fillRect(20, 16, 240, 18); ctx.fillRect(W - 260, 16, 240, 18);
+      ctx.fillStyle = "#38bdf8"; ctx.fillRect(22, 18, 236 * Math.max(0, p1.hp / p1.maxHp), 14);
+      ctx.fillStyle = "#f43f5e"; ctx.fillRect(W - 258, 18, 236 * Math.max(0, p2.hp / p2.maxHp), 14);
+      // Energy bar for P1
+      ctx.fillStyle = "#000"; ctx.fillRect(20, 38, 160, 8);
+      ctx.fillStyle = "#facc15"; ctx.fillRect(21, 39, 158 * (p1.mp / 100), 6);
+
+      drawFighter(p1, true); drawFighter(p2, false);
+      for (const w of waves) { ctx.fillStyle = w.col; ctx.beginPath(); ctx.arc(w.x, w.y, 12, 0, Math.PI * 2); ctx.fill(); }
+    }
+
+    let last = performance.now();
+    function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; update(dt); render(); requestAnimationFrame(loop); }
+    loadRound(0, false); requestAnimationFrame(loop);
+  })();
+  </script>
+</body>
+</html>
