@@ -1,0 +1,53 @@
+{
+  "updatedAt": "2026-12-25T11:15:33.795Z",
+  "articles": [
+    {
+      "source": "The New York Times",
+      "tag": "Dünya Gündemi",
+      "title": "The Priest Who Became a D.J.",
+      "link": "https://www.nytimes.com/2026/12/25/world/europe/priest-dj.html",
+      "summary": "On Saturday night, the Rev. Guilherme Guimarães Peixoto is often moving the dance floor. On Sunday morning, he’s in the pulpit.",
+      "pubDate": "Fri, 25 Dec 2026 10:00:11 +0000"
+    },
+    {
+      "source": "NYT Economy",
+      "tag": "Ekonomi",
+      "title": "U.S. and China Extend Trade Truce to July",
+      "link": "https://www.nytimes.com/2026/12/23/business/economy/us-china-trade-truce-extended.html",
+      "summary": "Both countries agreed to add six months, easing fears of potential Chinese retaliation against new U.S. curbs on chips.",
+      "pubDate": "Thu, 24 Dec 2026 19:32:55 +0000"
+    },
+    {
+      "source": "EFF",
+      "tag": "Dijital Mahremiyet",
+      "title": "Meeting the Moment: Standing Up to Online Intimidation",
+      "link": "https://www.eff.org/deeplinks/2026/12/meeting-moment-standing-online-intimidation",
+      "summary": "<div class=\"field field--name-body field--type-text-with-summary field--label-hidden\"><div class=\"field__items\"><div class=\"field__item even\"><p><span data-contrast=\"none\">Intellectual property is supposed…",
+      "pubDate": "Thu, 24 Dec 2026 17:16:02 +0000"
+    },
+    {
+      "source": "Reason",
+      "tag": "Liberal Düşünce",
+      "title": "Review: A Psychiatrist Refutes the Common Notion That Addiction Is a Disease",
+      "link": "https://reason.com/2026/12/25/not-a-disease/",
+      "summary": "In her new book, Sally Satel makes the case against the disease model of addiction.",
+      "pubDate": "Fri, 25 Dec 2026 11:00:33 +0000"
+    },
+    {
+      "source": "Aeon",
+      "tag": "Felsefe & Kültür",
+      "title": "Gatorville",
+      "link": "https://aeon.co/videos/on-an-alligator-sanctuary-two-siblings-feel-the-pangs-of-growing-up",
+      "summary": "As Lily enters her teens, she and her little brother Bodhi ponder their shifting bond and life beyond Colorado’s high desert - by Aeon Video Watch on Aeon",
+      "pubDate": "Thu, 24 Dec 2026 11:01:00 GMT"
+    },
+    {
+      "source": "BBC World",
+      "tag": "Küresel Gündem",
+      "title": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds",
+      "link": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
+      "summary": "The pontiff's comments come as a 48-hour Christmas ceasefire between Russia and Ukraine appears to be largely holding.",
+      "pubDate": "Fri, 25 Dec 2026 09:57:25 GMT"
+    }
+  ]
+}
