@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edu Teknoloji • Ana Sayfa</title>
+  <meta name="description" content="dmsemlik · Edu Teknoloji — Donanım, yazılım, mobil cihazlar ve teknoloji tarihi rehberi." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --surface: #ffffff;
+      --surface-alt: #f1ede4;
+      --ink: #0f172a;
+      --ink-body: #1e293b;
+      --ink-muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --brand: #1e3a8a;
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --serif: Georgia, 'Palatino Linotype', serif;
+      --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-alt: #18233c;
+      --ink: #f8fafc;
+      --ink-body: #e2e8f0;
+      --ink-muted: #cbd5e1;
+      --border: rgba(248, 250, 252, 0.14);
+      --brand: #60a5fa;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--ink); font-family: var(--sans);
+      line-height: 1.65; min-height: 100vh; transition: background 0.2s ease, color 0.2s ease;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--accent);
+    }
+    .topbar-in {
+      max-width: 1180px; margin: 0 auto; padding: 0.85rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 0.7rem; cursor: pointer; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px; background: #0f172a; color: #f8fafc;
+      border: 2px solid var(--accent); display: grid; place-items: center; font-family: var(--serif); font-weight: 700; font-size: 1.1rem;
+    }
+    .brand-name { font-family: var(--serif); font-size: 1.28rem; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.72rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; display: block; line-height: 1; }
+    .top-acts { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .pill-btn {
+      padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--ink); font-size: 0.84rem; font-weight: 600;
+    }
+    .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 2rem 1.25rem 4.5rem; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #f8fafc; border-radius: 18px; padding: 2.2rem 2.4rem; margin-bottom: 2rem;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+    }
+    .hero h1 { font-family: var(--serif); font-size: clamp(1.6rem, 3.2vw, 2.35rem); margin-bottom: 0.45rem; }
+    .hero p { color: #e2e8f0; max-width: 620px; font-size: 0.96rem; }
+    .hero-tag {
+      display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.25rem 0.7rem; border-radius: 999px; background: rgba(245, 158, 11, 0.2); color: #fde68a; margin-bottom: 0.7rem;
+    }
+
+    .controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+    .cats { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .cat {
+      padding: 0.45rem 0.95rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink-muted); font-size: 0.85rem; font-weight: 600;
+    }
+    .cat.active, .cat:hover { background: var(--brand); color: #ffffff; border-color: var(--brand); }
+    .search {
+      padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink); font-size: 0.88rem; min-width: 240px; outline: none;
+    }
+    .search:focus { border-color: var(--accent); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.45rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12); }
+    .thumb { position: relative; aspect-ratio: 16 / 9; background: #0f172a; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .card:hover .thumb img { transform: scale(1.04); }
+    .thumb-cat {
+      position: absolute; bottom: 10px; left: 10px; background: rgba(15, 23, 42, 0.86); color: #fde68a;
+      font-size: 0.72rem; font-weight: 700; padding: 0.22rem 0.65rem; border-radius: 999px;
+    }
+    .cbody { padding: 1.2rem 1.3rem 1.35rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
+    .cmeta { font-size: 0.76rem; color: var(--ink-muted); display: flex; justify-content: space-between; }
+    .ctitle { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; line-height: 1.32; color: var(--ink); }
+    .cexc { font-size: 0.9rem; color: var(--ink-muted); flex: 1; }
+    .cfoot { padding-top: 0.7rem; border-top: 1px solid var(--border); font-size: 0.82rem; font-weight: 700; color: var(--brand); }
+
+    .article-shell { max-width: 780px; margin: 0 auto; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.48rem 1rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--brand); font-weight: 700; font-size: 0.86rem; margin-bottom: 1.4rem;
+    }
+    .art-title { font-family: var(--serif); font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.22; margin: 0.5rem 0 0.85rem; }
+    .art-meta { font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 1.4rem; display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .art-fig { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); margin-bottom: 1.8rem; }
+    .art-fig img { width: 100%; max-height: 440px; object-fit: cover; }
+    .art-fig figcaption { padding: 0.7rem 1rem; font-size: 0.82rem; color: var(--ink-muted); border-top: 1px solid var(--border); }
+    .art-body { font-family: var(--serif); font-size: 1.08rem; line-height: 1.82; color: var(--ink-body); }
+    .art-body p { margin-bottom: 1.25rem; }
+    .art-body h2, .art-body h3 { font-family: var(--sans); color: var(--ink); margin: 1.8rem 0 0.75rem; border-left: 4px solid var(--accent); padding-left: 0.75rem; }
+    .art-body ul, .art-body ol { margin: 0.8rem 0 1.25rem 1.4rem; }
+    .art-body li { margin-bottom: 0.4rem; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 1.8rem 1.25rem; text-align: center;
+      color: var(--ink-muted); font-size: 0.84rem; background: var(--surface);
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 1.5rem 1.3rem; }
+      .grid { grid-template-columns: 1fr; }
+      .search { width: 100%; }
+    }
+  *:focus-visible{outline:2px solid var(--amber);outline-offset:2px}</style>
+  <meta name="referrer" content="no-referrer" />
+  <link rel="manifest" href="../manifest.json" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand" id="brand-btn" role="button" tabindex="0">
+        <div class="brand-mark">E</div>
+        <div>
+          <span class="brand-name">Edu Teknoloji</span>
+          <span class="brand-sub">dmsemlik · Elektronik Dünya</span>
+        </div>
+      </div>
+      <div class="top-acts">
+        <button class="pill-btn" id="theme-btn" type="button">🌙 Koyu Tema</button>
+        <a class="pill-btn" href="../">← Écureuil</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="root"></main>
+
+  <footer>
+    <strong>dmsemlik · Edu Teknoloji</strong> — Donanım, Yazılım &amp; Teknoloji Tarihi Arşivi
+    <div style="margin-top:0.35rem;font-size:0.78rem;opacity:0.85;">dmsemlik · Écureuil · 07/2022 – 2026</div>
+</footer>
+
+  <script src="./data.js"></script>
+  <script>
+  (() => {
+    const ARTS = window.EDU_ARTICLES || [];
+    const root = document.getElementById("root");
+    const state = { cat: "Tümü", q: "", activeId: null };
+
+    // Theme persistence
+    const savedTheme = localStorage.getItem("edu_theme") || "light";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    const themeBtn = document.getElementById("theme-btn");
+    const syncThemeBtn = () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeBtn.textContent = dark ? "☀️ Açık Tema" : "🌙 Koyu Tema";
+    };
+    syncThemeBtn();
+    themeBtn.onclick = () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("edu_theme", next);
+      syncThemeBtn();
+    };
+
+    function parseHash() {
+      const h = location.hash || "";
+      const m = h.match(/^#\/makale\/([a-z0-9-]+)$/i);
+      state.activeId = m ? m[1] : null;
+    }
+
+    function openArticle(id) {
+      location.hash = "#/makale/" + id;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function goHome() {
+      location.hash = "#/";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("brand-btn").onclick = goHome;
+
+    function render() {
+      parseHash();
+      if (state.activeId) {
+        const a = ARTS.find(x => x.id === state.activeId);
+        if (a) {
+          document.title = `Edu Teknoloji • ${a.title}`;
+          root.innerHTML = `
+            <article class="article-shell">
+              <button class="back-btn" id="back-home" type="button">← Tüm Makalelere Dön</button>
+              <div style="font-size:0.78rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em;">${a.category} · ${a.lessonGroup || "Teknoloji"}</div>
+              <h1 class="art-title">${a.title}</h1>
+              <div class="art-meta">
+                <span>Yazar: <strong>dmsemlik · Edu Teknoloji</strong></span>
+                <span>İlk Yayın: ${a.origDate}</span>
+                <span>Güncelleme: ${a.updated}</span>
+                <span>Okuma: ${a.readTime}</span>
+              </div>
+              <figure class="art-fig">
+                <img src="${a.img}" alt="${a.title}" decoding="async" />
+                ${a.imgCaption ? `<figcaption>${a.imgCaption}</figcaption>` : ""}
+              </figure>
+              <div class="art-body">${a.bodyHtml}</div>
+            </article>
+          `;
+          document.getElementById("back-home").onclick = goHome;
+          return;
+        }
+      }
+
+      document.title = "Edu Teknoloji • Ana Sayfa";
+      const cats = ["Tümü", ...Array.from(new Set(ARTS.map(a => a.category)))];
+      const q = state.q.trim().toLowerCase();
+      const filtered = ARTS.filter(a =>
+        (state.cat === "Tümü" || a.category === state.cat) &&
+        (!q || a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q))
+      );
+
+      root.innerHTML = `
+        <section class="hero">
+          <div>
+            <span class="hero-tag">dmsemlik · Edu Teknoloji</span>
+            <h1>Elektronik Dünya &amp; Teknoloji Rehberi</h1>
+            <p>Bilgisayar donanımlarının çalışma mantığından işletim sistemlerine, akıllı telefonların evriminden internetin tarihine kadar 14 kapsamlı ve güncel teknoloji dosyası.</p>
+          </div>
+        </section>
+
+        <div class="controls">
+          <div class="cats">
+            ${cats.map(c => `<button type="button" class="cat ${state.cat === c ? "active" : ""}" data-cat="${c}">${c}</button>`).join("")}
+          </div>
+          <input class="search" id="edu-search" type="search" placeholder="Makalelerde ara..." value="${state.q.replace(/"/g, "&quot;")}" aria-label="Makalelerde ara" />
+        </div>
+
+        <section class="grid">
+          ${filtered.map(a => `
+            <article class="card" data-id="${a.id}" tabindex="0" role="button">
+              <div class="thumb">
+                <img src="${a.img}" alt="${a.title}" loading="lazy" decoding="async" />
+                <span class="thumb-cat">${a.category}</span>
+              </div>
+              <div class="cbody">
+                <div class="cmeta"><span>${a.updated}</span><span>${a.readTime}</span></div>
+                <h2 class="ctitle">${a.title}</h2>
+                <p class="cexc">${a.excerpt}</p>
+                <div class="cfoot">Makaleyi Oku →</div>
+              </div>
+            </article>
+          `).join("")}
+        </section>
+      `;
+
+      root.querySelectorAll(".cat").forEach(b => b.onclick = () => { state.cat = b.dataset.cat; render(); });
+      const sInp = document.getElementById("edu-search");
+      sInp.oninput = e => { state.q = e.target.value; render(); document.getElementById("edu-search").focus(); };
+      root.querySelectorAll(".card").forEach(el => {
+        el.onclick = () => openArticle(el.dataset.id);
+        el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openArticle(el.dataset.id); } };
+      });
+    }
+
+    window.addEventListener("hashchange", render);
+    render();
+  })();
+  </script>
+</body>
+</html>
