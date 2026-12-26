@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-24T20:02:56.783Z",
+  "updatedAt": "2026-12-26T10:44:51.072Z",
   "articles": [
     {
       "source": "The New York Times",
       "tag": "Dünya Gündemi",
-      "title": "The Chilean Mining Town Swallowed Up by Its Own Success",
-      "link": "https://www.nytimes.com/2026/12/24/world/americas/chile-mining-chuquicamata.html",
-      "summary": "Chuquicamata was once a thriving town in the Atacama Desert. Now, half of it lies buried beneath a mountain of rocks extracted from a giant copper mine next door.",
-      "pubDate": "Thu, 24 Dec 2026 10:00:12 +0000"
+      "title": "Russia Hammers Kyiv Minutes After Cease-Fire Ends",
+      "link": "https://www.nytimes.com/2026/12/25/world/europe/russia-ukraine-cease-fire.html",
+      "summary": "The truce, negotiated by the Trump administration, was the first of three planned for the holiday season.",
+      "pubDate": "Sat, 26 Dec 2026 02:52:16 +0000"
     },
     {
       "source": "NYT Economy",
@@ -15,23 +15,23 @@
       "title": "U.S. and China Extend Trade Truce to July",
       "link": "https://www.nytimes.com/2026/12/23/business/economy/us-china-trade-truce-extended.html",
       "summary": "Both countries agreed to add six months, easing fears of potential Chinese retaliation against new U.S. curbs on chips.",
-      "pubDate": "Thu, 24 Dec 2026 19:32:54 +0000"
+      "pubDate": "Thu, 24 Dec 2026 19:32:55 +0000"
     },
     {
       "source": "EFF",
       "tag": "Dijital Mahremiyet",
-      "title": "Meeting the Moment: Standing Up to Online Intimidation",
-      "link": "https://www.eff.org/deeplinks/2026/12/meeting-moment-standing-online-intimidation",
-      "summary": "<div class=\"field field--name-body field--type-text-with-summary field--label-hidden\"><div class=\"field__items\"><div class=\"field__item even\"><p><span data-contrast=\"none\">Intellectual property is supposed…",
-      "pubDate": "Thu, 24 Dec 2026 17:16:02 +0000"
+      "title": "Meeting the Moment: A Global Fight for a Free Internet",
+      "link": "https://www.eff.org/deeplinks/2026/12/meeting-moment-global-fight-free-internet",
+      "summary": "<div class=\"field field--name-body field--type-text-with-summary field--label-hidden\"><div class=\"field__items\"><div class=\"field__item even\"><p><span data-contrast=\"none\">The internet is global, and so is…",
+      "pubDate": "Fri, 25 Dec 2026 17:01:59 +0000"
     },
     {
       "source": "Reason",
       "tag": "Liberal Düşünce",
-      "title": "The Environmental Benefits of Electrification -- Brazil Edition",
-      "link": "https://reason.com/volokh/2026/12/24/the-environmental-benefits-of-electrification-brazil-edition/",
-      "summary": "A new study showing how rural electrification can facilitate greater conservation.",
-      "pubDate": "Thu, 24 Dec 2026 17:01:08 +0000"
+      "title": "Open Thread",
+      "link": "https://reason.com/volokh/2026/12/26/open-thread-430/",
+      "summary": "What’s on your mind?",
+      "pubDate": "Sat, 26 Dec 2026 08:00:00 +0000"
     },
     {
       "source": "Aeon",
@@ -44,10 +44,10 @@
     {
       "source": "BBC World",
       "tag": "Küresel Gündem",
-      "title": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
-      "link": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
-      "summary": "The Ukrainian leader said the situation was \"calm in most sectors\" while his Russian counterpart said \"minor violations\" were of \"no significant consequence\".",
-      "pubDate": "Thu, 24 Dec 2026 17:14:35 GMT"
+      "title": "Russia resumes strikes across Ukraine after ceasefire ends",
+      "link": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+      "summary": "One person was killed and 13 others injured in a strike in Kyiv, with attacks also reported in Zaporizhzhia and Odessa.",
+      "pubDate": "Sat, 26 Dec 2026 09:35:19 GMT"
     }
   ]
 }
