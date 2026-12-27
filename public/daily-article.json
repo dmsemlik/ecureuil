@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-26T10:44:51.072Z",
+  "updatedAt": "2026-12-27T10:50:46.384Z",
   "articles": [
     {
       "source": "The New York Times",
       "tag": "Dünya Gündemi",
-      "title": "Russia Hammers Kyiv Minutes After Cease-Fire Ends",
-      "link": "https://www.nytimes.com/2026/12/25/world/europe/russia-ukraine-cease-fire.html",
-      "summary": "The truce, negotiated by the Trump administration, was the first of three planned for the holiday season.",
-      "pubDate": "Sat, 26 Dec 2026 02:52:16 +0000"
+      "title": "How Ukraine Is Fighting Russia Around the World",
+      "link": "https://www.nytimes.com/2026/12/27/world/europe/ukraine-russia-war-world.html",
+      "summary": "Dispatching special forces, drone teams and technology, Ukraine has opened multiple fronts against Russia from Africa to the Middle East.",
+      "pubDate": "Sun, 27 Dec 2026 10:00:59 +0000"
     },
     {
       "source": "NYT Economy",
@@ -20,18 +20,18 @@
     {
       "source": "EFF",
       "tag": "Dijital Mahremiyet",
-      "title": "Meeting the Moment: A Global Fight for a Free Internet",
-      "link": "https://www.eff.org/deeplinks/2026/12/meeting-moment-global-fight-free-internet",
-      "summary": "<div class=\"field field--name-body field--type-text-with-summary field--label-hidden\"><div class=\"field__items\"><div class=\"field__item even\"><p><span data-contrast=\"none\">The internet is global, and so is…",
-      "pubDate": "Fri, 25 Dec 2026 17:01:59 +0000"
+      "title": "Meeting the Moment: Reclaiming Control of Your Data",
+      "link": "https://www.eff.org/deeplinks/2026/12/meeting-moment-consumer-privacy",
+      "summary": "<div class=\"field field--name-body field--type-text-with-summary field--label-hidden\"><div class=\"field__items\"><div class=\"field__item even\"><p><span data-contrast=\"auto\">We know that managing your privacy…",
+      "pubDate": "Sat, 26 Dec 2026 13:46:05 +0000"
     },
     {
       "source": "Reason",
       "tag": "Liberal Düşünce",
       "title": "Open Thread",
-      "link": "https://reason.com/volokh/2026/12/26/open-thread-430/",
+      "link": "https://reason.com/volokh/2026/12/27/open-thread-431/",
       "summary": "What’s on your mind?",
-      "pubDate": "Sat, 26 Dec 2026 08:00:00 +0000"
+      "pubDate": "Sun, 27 Dec 2026 08:00:00 +0000"
     },
     {
       "source": "Aeon",
@@ -44,10 +44,10 @@
     {
       "source": "BBC World",
       "tag": "Küresel Gündem",
-      "title": "Russia resumes strikes across Ukraine after ceasefire ends",
-      "link": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
-      "summary": "One person was killed and 13 others injured in a strike in Kyiv, with attacks also reported in Zaporizhzhia and Odessa.",
-      "pubDate": "Sat, 26 Dec 2026 09:35:19 GMT"
+      "title": "Hezbollah's top military commander killed in Israeli air strike",
+      "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+      "summary": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
+      "pubDate": "Sun, 27 Dec 2026 06:48:17 GMT"
     }
   ]
 }
