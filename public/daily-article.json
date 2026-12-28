@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-27T10:50:46.384Z",
+  "updatedAt": "2026-12-28T12:42:05.285Z",
   "articles": [
     {
       "source": "The New York Times",
       "tag": "Dünya Gündemi",
-      "title": "How Ukraine Is Fighting Russia Around the World",
-      "link": "https://www.nytimes.com/2026/12/27/world/europe/ukraine-russia-war-world.html",
-      "summary": "Dispatching special forces, drone teams and technology, Ukraine has opened multiple fronts against Russia from Africa to the Middle East.",
-      "pubDate": "Sun, 27 Dec 2026 10:00:59 +0000"
+      "title": "Live Updates: Trump Says U.S. Has Launched Military Strike on Cuba",
+      "link": "https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military",
+      "summary": "The president said the attack targeted Cuba’s drone and missile program and warned of further strikes if Cuba retaliated. Mr. Trump told The New York Times that ground troops were not involved in the operation.",
+      "pubDate": "Mon, 28 Dec 2026 12:36:03 +0000"
     },
     {
       "source": "NYT Economy",
@@ -20,18 +20,18 @@
     {
       "source": "EFF",
       "tag": "Dijital Mahremiyet",
-      "title": "Meeting the Moment: Reclaiming Control of Your Data",
-      "link": "https://www.eff.org/deeplinks/2026/12/meeting-moment-consumer-privacy",
-      "summary": "<div class=\"field field--name-body field--type-text-with-summary field--label-hidden\"><div class=\"field__items\"><div class=\"field__item even\"><p><span data-contrast=\"auto\">We know that managing your privacy…",
-      "pubDate": "Sat, 26 Dec 2026 13:46:05 +0000"
+      "title": "Meeting the Moment: Building a Future Without Mass Surveillance",
+      "link": "https://www.eff.org/deeplinks/2026/12/meeting-moment-building-future-without-mass-surveillance",
+      "summary": "<div class=\"field field--name-body field--type-text-with-summary field--label-hidden\"><div class=\"field__items\"><div class=\"field__item even\"><p><span data-contrast=\"auto\">We live in a world where…",
+      "pubDate": "Sun, 27 Dec 2026 11:48:05 +0000"
     },
     {
       "source": "Reason",
       "tag": "Liberal Düşünce",
-      "title": "Open Thread",
-      "link": "https://reason.com/volokh/2026/12/27/open-thread-431/",
-      "summary": "What’s on your mind?",
-      "pubDate": "Sun, 27 Dec 2026 08:00:00 +0000"
+      "title": "Today in Supreme Court History: December 28, 1856",
+      "link": "https://reason.com/volokh/2026/12/28/today-in-supreme-court-history-december-28-1856-8/",
+      "summary": "12/28/1856: President Woodrow Wilson's birthday. His administration would initiate the prosecutions under the Sedition Act that gave rise to Schenck&#8230; The post Today in Supreme Court History: December…",
+      "pubDate": "Mon, 28 Dec 2026 12:00:36 +0000"
     },
     {
       "source": "Aeon",
@@ -44,10 +44,10 @@
     {
       "source": "BBC World",
       "tag": "Küresel Gündem",
-      "title": "Hezbollah's top military commander killed in Israeli air strike",
-      "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-      "summary": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
-      "pubDate": "Sun, 27 Dec 2026 06:48:17 GMT"
+      "title": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
+      "link": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss",
+      "summary": "Despite facing a death sentence, the 79-year-old leader has said she wants to return from exile.",
+      "pubDate": "Mon, 28 Dec 2026 10:58:53 GMT"
     }
   ]
 }
