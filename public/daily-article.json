@@ -1,37 +1,37 @@
 {
-  "updatedAt": "2026-12-29T11:51:48.308Z",
+  "updatedAt": "2026-12-30T11:27:13.769Z",
   "articles": [
     {
       "source": "The New York Times",
       "tag": "Dünya Gündemi",
-      "title": "After U.S. Strikes, Cubans Worry What Comes Next",
-      "link": "https://www.nytimes.com/2026/12/29/world/americas/cuba-strikes-reactions-citizens.html",
-      "summary": "Some were shocked and some were thrilled by the U.S. military action. But afterward, it was day-to-day worries that preoccupied people in Havana.",
-      "pubDate": "Tue, 29 Dec 2026 05:01:31 +0000"
+      "title": "Cuba’s Military Suffers From Fuel Shortages and Old Equipment",
+      "link": "https://www.nytimes.com/2026/12/30/world/americas/cuba-military-weaknesses.html",
+      "summary": "The Cubans used to send troops across the globe to challenge the U.S. Now, one veteran intelligence officer said, “their boats don’t float, their planes don’t fly.”",
+      "pubDate": "Wed, 30 Dec 2026 05:01:06 +0000"
     },
     {
       "source": "NYT Economy",
       "tag": "Ekonomi",
-      "title": "U.S. and China Extend Trade Truce to July",
-      "link": "https://www.nytimes.com/2026/12/23/business/economy/us-china-trade-truce-extended.html",
-      "summary": "Both countries agreed to add six months, easing fears of potential Chinese retaliation against new U.S. curbs on chips.",
-      "pubDate": "Thu, 24 Dec 2026 19:32:55 +0000"
+      "title": "America Is Making Drugs Again. Thank GLP-1s.",
+      "link": "https://www.nytimes.com/2026/12/30/business/economy/america-drug-factories-glp1.html",
+      "summary": "Blockbuster medications are driving a factory boom in states like North Carolina, even as widely used generics still come from overseas.",
+      "pubDate": "Wed, 30 Dec 2026 10:01:33 +0000"
     },
     {
       "source": "EFF",
       "tag": "Dijital Mahremiyet",
-      "title": "Meeting the Moment: Building a Future Where Artificial Intelligence Serves All of Us",
-      "link": "https://www.eff.org/deeplinks/2026/12/meeting-moment-building-future-where-artificial-intelligence-serves-all-us",
-      "summary": "<div class=\"field field--name-body field--type-text-with-summary field--label-hidden\"><div class=\"field__items\"><div class=\"field__item even\"><p><span data-contrast=\"auto\">We’re at an inflection point for…",
-      "pubDate": "Mon, 28 Dec 2026 17:31:10 +0000"
+      "title": "Meeting the Moment: A Better Internet, Not a Smaller One",
+      "link": "https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one",
+      "summary": "<div class=\"field field--name-body field--type-text-with-summary field--label-hidden\"><div class=\"field__items\"><div class=\"field__item even\"><p><span data-contrast=\"auto\">This year, an unprecedented wave…",
+      "pubDate": "Tue, 29 Dec 2026 17:27:16 +0000"
     },
     {
       "source": "Reason",
       "tag": "Liberal Düşünce",
-      "title": "Brickbats: January 2027",
-      "link": "https://reason.com/2026/12/29/brickbats-january-2027/",
-      "summary": "News of politicians, police, and bureaucrats behaving badly from around the world",
-      "pubDate": "Tue, 29 Dec 2026 11:00:54 +0000"
+      "title": "Photo: Tesla&#039;s Flying Roadster",
+      "link": "https://reason.com/2026/12/30/photo-teslas-flying-roadster/",
+      "summary": "Will Elon Musk's new release be regulated like an aircraft or a car?",
+      "pubDate": "Wed, 30 Dec 2026 11:00:30 +0000"
     },
     {
       "source": "Aeon",
@@ -44,10 +44,10 @@
     {
       "source": "BBC World",
       "tag": "Küresel Gündem",
-      "title": "Democrats push war powers measure after Trump's strikes on Cuba",
-      "link": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
-      "summary": "Top Democrats say they are unsatisfied with the Trump administration's justification for the strikes and threatened to curb military funding.",
-      "pubDate": "Tue, 29 Dec 2026 01:41:10 GMT"
+      "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
+      "link": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+      "summary": "The attack has drawn international criticism, with UN chief Guterres saying it was in \"violation of international law\".",
+      "pubDate": "Wed, 30 Dec 2026 07:34:28 GMT"
     }
   ]
 }
