@@ -1,37 +1,37 @@
 {
-  "updatedAt": "2026-12-30T11:27:13.769Z",
+  "updatedAt": "2026-12-31T11:46:01.439Z",
   "articles": [
     {
       "source": "The New York Times",
       "tag": "Dünya Gündemi",
-      "title": "Cuba’s Military Suffers From Fuel Shortages and Old Equipment",
-      "link": "https://www.nytimes.com/2026/12/30/world/americas/cuba-military-weaknesses.html",
-      "summary": "The Cubans used to send troops across the globe to challenge the U.S. Now, one veteran intelligence officer said, “their boats don’t float, their planes don’t fly.”",
-      "pubDate": "Wed, 30 Dec 2026 05:01:06 +0000"
+      "title": "The Year When Ukraine Went Back on the Offensive",
+      "link": "https://www.nytimes.com/2026/12/31/world/europe/ukraine-counteroffensive-operation-whale.html",
+      "summary": "Operation Whale, Ukraine’s largest counteroffensive in years, shows that momentum on the battlefield is no longer going Russia’s way.",
+      "pubDate": "Thu, 31 Dec 2026 10:01:26 +0000"
     },
     {
       "source": "NYT Economy",
       "tag": "Ekonomi",
-      "title": "America Is Making Drugs Again. Thank GLP-1s.",
-      "link": "https://www.nytimes.com/2026/12/30/business/economy/america-drug-factories-glp1.html",
-      "summary": "Blockbuster medications are driving a factory boom in states like North Carolina, even as widely used generics still come from overseas.",
-      "pubDate": "Wed, 30 Dec 2026 10:01:33 +0000"
+      "title": "Fed Officials Said Progress on Taming Inflation Had ‘Stalled’",
+      "link": "https://www.nytimes.com/2026/12/30/business/economy/inflation-fed-rates.html",
+      "summary": "Minutes from the Federal Reserve’s December meeting showed that some policymakers supported a half-point rate increase to help bring inflation closer to the central bank’s 2 percent target.",
+      "pubDate": "Thu, 31 Dec 2026 03:30:48 +0000"
     },
     {
       "source": "EFF",
       "tag": "Dijital Mahremiyet",
-      "title": "Meeting the Moment: A Better Internet, Not a Smaller One",
-      "link": "https://www.eff.org/deeplinks/2026/12/meeting-moment-better-internet-not-smaller-one",
-      "summary": "<div class=\"field field--name-body field--type-text-with-summary field--label-hidden\"><div class=\"field__items\"><div class=\"field__item even\"><p><span data-contrast=\"auto\">This year, an unprecedented wave…",
-      "pubDate": "Tue, 29 Dec 2026 17:27:16 +0000"
+      "title": "Meeting the Moment and Building the Future in 2027",
+      "link": "https://www.eff.org/deeplinks/2026/12/meeting-moment-and-building-future-2027",
+      "summary": "<div class=\"field field--name-body field--type-text-with-summary field--label-hidden\"><div class=\"field__items\"><div class=\"field__item even\"><p>It’s been six months since <a…",
+      "pubDate": "Wed, 30 Dec 2026 16:52:49 +0000"
     },
     {
       "source": "Reason",
       "tag": "Liberal Düşünce",
-      "title": "Photo: Tesla&#039;s Flying Roadster",
-      "link": "https://reason.com/2026/12/30/photo-teslas-flying-roadster/",
-      "summary": "Will Elon Musk's new release be regulated like an aircraft or a car?",
-      "pubDate": "Wed, 30 Dec 2026 11:00:30 +0000"
+      "title": "The Government Finally Gave Me Its Files On Me",
+      "link": "https://reason.com/2026/12/31/the-government-finally-gave-me-its-files-on-me/",
+      "summary": "CBP agents got basic details about my life wrong—and the agency still won’t tell me why it interrogated me.",
+      "pubDate": "Thu, 31 Dec 2026 11:00:57 +0000"
     },
     {
       "source": "Aeon",
@@ -44,10 +44,10 @@
     {
       "source": "BBC World",
       "tag": "Küresel Gündem",
-      "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
-      "link": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-      "summary": "The attack has drawn international criticism, with UN chief Guterres saying it was in \"violation of international law\".",
-      "pubDate": "Wed, 30 Dec 2026 07:34:28 GMT"
+      "title": "At least 28 dead and dozens missing after avalanche buries Kashmir village",
+      "link": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+      "summary": "At least 28 people have been killed and more than 60 missing after a massive avalanche struck a remote Kashmir valley.",
+      "pubDate": "Thu, 31 Dec 2026 11:19:18 GMT"
     }
   ]
 }
