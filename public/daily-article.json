@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-31T11:46:01.439Z",
+  "updatedAt": "2027-01-01T11:59:34.553Z",
   "articles": [
     {
       "source": "The New York Times",
       "tag": "Dünya Gündemi",
-      "title": "The Year When Ukraine Went Back on the Offensive",
-      "link": "https://www.nytimes.com/2026/12/31/world/europe/ukraine-counteroffensive-operation-whale.html",
-      "summary": "Operation Whale, Ukraine’s largest counteroffensive in years, shows that momentum on the battlefield is no longer going Russia’s way.",
-      "pubDate": "Thu, 31 Dec 2026 10:01:26 +0000"
+      "title": "From Manicures to Munitions: Ukraine’s Drone Makers Find a Hidden Weapon",
+      "link": "https://www.nytimes.com/2027/01/01/world/europe/ukraine-drones-russia-war.html",
+      "summary": "Ukraine’s booming defense industry has been looking to recruit more women. Beauticians with their fine motor skills, it turns out, provide a great talent pool.",
+      "pubDate": "Fri, 01 Jan 2027 10:00:38 +0000"
     },
     {
       "source": "NYT Economy",
       "tag": "Ekonomi",
-      "title": "Fed Officials Said Progress on Taming Inflation Had ‘Stalled’",
-      "link": "https://www.nytimes.com/2026/12/30/business/economy/inflation-fed-rates.html",
-      "summary": "Minutes from the Federal Reserve’s December meeting showed that some policymakers supported a half-point rate increase to help bring inflation closer to the central bank’s 2 percent target.",
-      "pubDate": "Thu, 31 Dec 2026 03:30:48 +0000"
+      "title": "Trump’s Ban on Payments to Somalia May Backfire",
+      "link": "https://www.nytimes.com/2027/01/01/business/economy/somalia-trump-remittances-ban.html",
+      "summary": "Squelching legal channels only drives money transfers underground, potentially strengthening terrorist groups rather than weakening them, aid experts say.",
+      "pubDate": "Fri, 01 Jan 2027 10:02:01 +0000"
     },
     {
       "source": "EFF",
@@ -28,10 +28,10 @@
     {
       "source": "Reason",
       "tag": "Liberal Düşünce",
-      "title": "The Government Finally Gave Me Its Files On Me",
-      "link": "https://reason.com/2026/12/31/the-government-finally-gave-me-its-files-on-me/",
-      "summary": "CBP agents got basic details about my life wrong—and the agency still won’t tell me why it interrogated me.",
-      "pubDate": "Thu, 31 Dec 2026 11:00:57 +0000"
+      "title": "Congress&#039; Chip Crackdown Is Just Getting Started",
+      "link": "https://reason.com/2027/01/01/congress-chip-crackdown-is-just-getting-started/",
+      "summary": "A bipartisan export control package turns chipmakers into global compliance cops. The next Congress will likely pass harsher bills.",
+      "pubDate": "Fri, 01 Jan 2027 11:30:52 +0000"
     },
     {
       "source": "Aeon",
@@ -44,10 +44,10 @@
     {
       "source": "BBC World",
       "tag": "Küresel Gündem",
-      "title": "At least 28 dead and dozens missing after avalanche buries Kashmir village",
-      "link": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
-      "summary": "At least 28 people have been killed and more than 60 missing after a massive avalanche struck a remote Kashmir valley.",
-      "pubDate": "Thu, 31 Dec 2026 11:19:18 GMT"
+      "title": "More than 40 dead and dozens missing in Kashmir avalanche that buried village",
+      "link": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
+      "summary": "The death toll is expected to go up as rescue operations continue at the remote village in Indian-administered Kashmir.",
+      "pubDate": "Fri, 01 Jan 2027 11:53:42 GMT"
     }
   ]
 }
