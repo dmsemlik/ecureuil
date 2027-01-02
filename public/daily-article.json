@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2027-01-01T11:59:34.553Z",
+  "updatedAt": "2027-01-02T10:59:25.126Z",
   "articles": [
     {
       "source": "The New York Times",
       "tag": "Dünya Gündemi",
-      "title": "From Manicures to Munitions: Ukraine’s Drone Makers Find a Hidden Weapon",
-      "link": "https://www.nytimes.com/2027/01/01/world/europe/ukraine-drones-russia-war.html",
-      "summary": "Ukraine’s booming defense industry has been looking to recruit more women. Beauticians with their fine motor skills, it turns out, provide a great talent pool.",
-      "pubDate": "Fri, 01 Jan 2027 10:00:38 +0000"
+      "title": "Live Updates: Iran Fires Missiles Across Middle East in Retaliation for U.S.-Israeli Strikes",
+      "link": "https://www.nytimes.com/live/2027/01/02/world/iran-war-trump-strikes",
+      "summary": "The massive U.S.-Israeli assault plunged the region back into uncertainty without a clear end game. President Trump has yet to clearly define his war aims, other than telling The New York Times that he…",
+      "pubDate": "Sat, 02 Jan 2027 10:57:44 +0000"
     },
     {
       "source": "NYT Economy",
@@ -15,7 +15,7 @@
       "title": "Trump’s Ban on Payments to Somalia May Backfire",
       "link": "https://www.nytimes.com/2027/01/01/business/economy/somalia-trump-remittances-ban.html",
       "summary": "Squelching legal channels only drives money transfers underground, potentially strengthening terrorist groups rather than weakening them, aid experts say.",
-      "pubDate": "Fri, 01 Jan 2027 10:02:01 +0000"
+      "pubDate": "Fri, 01 Jan 2027 10:02:02 +0000"
     },
     {
       "source": "EFF",
@@ -28,10 +28,10 @@
     {
       "source": "Reason",
       "tag": "Liberal Düşünce",
-      "title": "Congress&#039; Chip Crackdown Is Just Getting Started",
-      "link": "https://reason.com/2027/01/01/congress-chip-crackdown-is-just-getting-started/",
-      "summary": "A bipartisan export control package turns chipmakers into global compliance cops. The next Congress will likely pass harsher bills.",
-      "pubDate": "Fri, 01 Jan 2027 11:30:52 +0000"
+      "title": "Open Thread",
+      "link": "https://reason.com/volokh/2027/01/02/open-thread-437/",
+      "summary": "What’s on your mind?",
+      "pubDate": "Sat, 02 Jan 2027 08:00:00 +0000"
     },
     {
       "source": "Aeon",
@@ -44,10 +44,10 @@
     {
       "source": "BBC World",
       "tag": "Küresel Gündem",
-      "title": "More than 40 dead and dozens missing in Kashmir avalanche that buried village",
-      "link": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
-      "summary": "The death toll is expected to go up as rescue operations continue at the remote village in Indian-administered Kashmir.",
-      "pubDate": "Fri, 01 Jan 2027 11:53:42 GMT"
+      "title": "What we know about US and Israel's latest strikes on Iran",
+      "link": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+      "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
+      "pubDate": "Sat, 02 Jan 2027 10:58:36 GMT"
     }
   ]
 }
